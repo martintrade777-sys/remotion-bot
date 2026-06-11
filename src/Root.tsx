@@ -1,44 +1,22 @@
-import { Composition } from "remotion";
-import { HelloWorld, myCompSchema } from "./HelloWorld";
-import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
-
-// Each <Composition> is an entry in the sidebar!
-
+import {Composition, staticFile} from 'remotion';
+import {VideoComposition} from './VideoComposition';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        // You can take the "id" to render a video:
-        // npx remotion render HelloWorld
-        id="HelloWorld"
-        component={HelloWorld}
-        durationInFrames={150}
+        id="VideoBot"
+        component={VideoComposition}
+        durationInFrames={963}
         fps={30}
-        width={1920}
-        height={1080}
-        // You can override these props for each render:
-        // https://www.remotion.dev/docs/parametrized-rendering
-        schema={myCompSchema}
+        width={1080}
+        height={1920}
         defaultProps={{
-          titleText: "Welcome to Remotion",
-          titleColor: "#000000",
-          logoColor1: "#91EAE4",
-          logoColor2: "#86A8E7",
-        }}
-      />
-
-      {/* Mount any React component to make it show up in the sidebar and work on it individually! */}
-      <Composition
-        id="OnlyLogo"
-        component={Logo}
-        durationInFrames={150}
-        fps={30}
-        width={1920}
-        height={1080}
-        schema={myCompSchema2}
-        defaultProps={{
-          logoColor1: "#91dAE2" as const,
-          logoColor2: "#86A8E7" as const,
+          videoSrc: staticFile("мотивация 17.mp4"),
+          words: [{"word": "Меня", "start": 0.0, "end": 0.16}, {"word": "многие", "start": 0.16, "end": 0.58}, {"word": "потеряли", "start": 0.58, "end": 1.06}, {"word": "в", "start": 1.06, "end": 1.18}, {"word": "2023м.", "start": 1.18, "end": 2.2}, {"word": "Я", "start": 2.24, "end": 2.34}, {"word": "просто", "start": 2.34, "end": 2.64}, {"word": "перестал", "start": 2.64, "end": 3.06}, {"word": "отвечать", "start": 3.06, "end": 3.38}, {"word": "на", "start": 3.38, "end": 3.54}, {"word": "зонки,", "start": 3.54, "end": 3.86}, {"word": "не", "start": 4.1, "end": 4.18}, {"word": "ходил", "start": 4.18, "end": 4.52}, {"word": "на", "start": 4.52, "end": 4.64}, {"word": "дни", "start": 4.64, "end": 4.74}, {"word": "рождения", "start": 4.74, "end": 5.04}, {"word": "вообще", "start": 5.04, "end": 5.48}, {"word": "никуда.", "start": 5.48, "end": 5.84}, {"word": "Мы", "start": 5.96, "end": 6.02}, {"word": "старые", "start": 6.02, "end": 6.38}, {"word": "знакомы", "start": 6.38, "end": 6.8}, {"word": "реально", "start": 6.8, "end": 6.94}, {"word": "думали,", "start": 6.94, "end": 7.38}, {"word": "что", "start": 7.44, "end": 7.56}, {"word": "я", "start": 7.56, "end": 7.66}, {"word": "либо", "start": 7.66, "end": 7.78}, {"word": "все", "start": 7.78, "end": 7.96}, {"word": "кто", "start": 7.96, "end": 8.12}, {"word": "попал,", "start": 8.12, "end": 8.42}, {"word": "либо", "start": 8.58, "end": 8.7}, {"word": "у", "start": 8.7, "end": 8.86}, {"word": "меня", "start": 8.86, "end": 8.92}, {"word": "депрессия.", "start": 8.92, "end": 9.4}, {"word": "Они", "start": 9.48, "end": 9.64}, {"word": "меня", "start": 9.64, "end": 9.88}, {"word": "называли", "start": 9.88, "end": 10.28}, {"word": "скучным,", "start": 10.28, "end": 10.74}, {"word": "а", "start": 10.84, "end": 10.92}, {"word": "я", "start": 10.92, "end": 11.08}, {"word": "просто", "start": 11.08, "end": 11.48}, {"word": "взял", "start": 11.48, "end": 11.92}, {"word": "кишину.", "start": 11.92, "end": 12.26}, {"word": "Я", "start": 12.44, "end": 12.56}, {"word": "заперся", "start": 12.56, "end": 13.14}, {"word": "в", "start": 13.14, "end": 13.26}, {"word": "комнате", "start": 13.26, "end": 13.62}, {"word": "и", "start": 13.62, "end": 13.78}, {"word": "учил", "start": 13.78, "end": 14.06}, {"word": "рынок.", "start": 14.06, "end": 14.4}, {"word": "Учил,", "start": 14.5, "end": 14.84}, {"word": "учил,", "start": 14.9, "end": 15.24}, {"word": "было", "start": 15.42, "end": 15.6}, {"word": "ли", "start": 15.6, "end": 15.76}, {"word": "мне", "start": 15.76, "end": 15.9}, {"word": "одиноко?", "start": 15.9, "end": 16.3}, {"word": "Да,", "start": 16.68, "end": 16.9}, {"word": "очень.", "start": 17.08, "end": 17.32}, {"word": "Но", "start": 17.56, "end": 17.62}, {"word": "я", "start": 17.62, "end": 17.72}, {"word": "знал", "start": 17.72, "end": 18.02}, {"word": "цену.", "start": 18.02, "end": 18.36}, {"word": "Сегодня", "start": 18.44, "end": 18.74}, {"word": "те", "start": 18.74, "end": 19.02}, {"word": "же", "start": 19.02, "end": 19.16}, {"word": "люди", "start": 19.16, "end": 19.36}, {"word": "пишут,", "start": 19.36, "end": 19.74}, {"word": "блин,", "start": 19.86, "end": 20.1}, {"word": "тебе", "start": 20.16, "end": 20.3}, {"word": "везет,", "start": 20.3, "end": 20.7}, {"word": "жизнь", "start": 20.9, "end": 21.06}, {"word": "-малина.", "start": 21.06, "end": 21.48}, {"word": "Ребят,", "start": 21.62, "end": 21.86}, {"word": "это", "start": 21.96, "end": 22.12}, {"word": "не", "start": 22.12, "end": 22.22}, {"word": "везение.", "start": 22.22, "end": 22.62}, {"word": "Это", "start": 22.8, "end": 22.96}, {"word": "цена", "start": 22.96, "end": 23.24}, {"word": "того", "start": 23.24, "end": 23.5}, {"word": "времени,", "start": 23.5, "end": 23.9}, {"word": "когда", "start": 24.06, "end": 24.24}, {"word": "я", "start": 24.24, "end": 24.4}, {"word": "отказался", "start": 24.4, "end": 24.9}, {"word": "от", "start": 24.9, "end": 25.08}, {"word": "всего", "start": 25.08, "end": 25.28}, {"word": "лишнего.", "start": 25.28, "end": 25.66}, {"word": "Чтобы", "start": 25.76, "end": 25.9}, {"word": "иметь", "start": 25.9, "end": 26.2}, {"word": "то,", "start": 26.2, "end": 26.42}, {"word": "что", "start": 26.5, "end": 26.58}, {"word": "не", "start": 26.58, "end": 26.7}, {"word": "имеют", "start": 26.7, "end": 26.92}, {"word": "другие,", "start": 26.92, "end": 27.26}, {"word": "нужно", "start": 27.46, "end": 27.58}, {"word": "делать", "start": 27.58, "end": 27.94}, {"word": "то,", "start": 27.94, "end": 28.2}, {"word": "что", "start": 28.28, "end": 28.48}, {"word": "другие", "start": 28.48, "end": 28.76}, {"word": "не", "start": 28.76, "end": 28.98}, {"word": "хотят.", "start": 28.98, "end": 29.26}, {"word": "Одинодьство", "start": 29.26, "end": 29.96}, {"word": "–", "start": 29.96, "end": 30.16}, {"word": "это", "start": 30.16, "end": 30.22}, {"word": "временная", "start": 30.22, "end": 30.72}, {"word": "плата", "start": 30.72, "end": 31.08}, {"word": "за", "start": 31.08, "end": 31.24}, {"word": "вечную", "start": 31.24, "end": 31.64}, {"word": "свободу.", "start": 31.64, "end": 32.08}],
+          hook: "Временная плата свободы",
+          style: 5,
+          inserts: [],
+          brolls: [{"keyword": "phone", "time": 2.5, "url": "https://videos.pexels.com/video-files/13801240/13801240-hd_720_1280_24fps.mp4"}, {"keyword": "computer", "time": 18.1, "url": "https://videos.pexels.com/video-files/12271136/12271136-hd_720_1280_25fps.mp4"}, {"keyword": "money", "time": 28.5, "url": "https://videos.pexels.com/video-files/6326861/6326861-hd_720_1366_25fps.mp4"}],
         }}
       />
     </>
